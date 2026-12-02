@@ -23,7 +23,7 @@
       scroll-behavior: smooth;
     }
 
-    * {
+- {
       box-sizing: border-box;
     }
 
@@ -213,94 +213,102 @@
       pointer-events: auto;
     }
 
-    /* 2. SECCIÓN PROYECTOS EN FLUJO CONTINUO CON SU PROPIO ESPACIO */
-    .proyectos-wrapper {
+    /* 2. SECCIÓN GALERÍA DE PROYECTOS (2 IMÁGENES CUADRADAS EN UNA FILA) */
+    .galeria-section {
       padding: 60px 0 100px;
-      display: flex;
-      flex-direction: column;
-      gap: 120px;
     }
 
-    .proyecto-bloque {
-      width: 100%;
-      min-height: calc(100vh - 120px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .galeria-header {
+      max-width: 780px;
+      margin-bottom: 36px;
+      text-align: left;
     }
 
-    .proyecto-titulares {
-      margin-bottom: 24px;
-    }
-
-    .proyecto-titulares a {
-      text-decoration: none;
-      color: inherit;
-      display: inline-block;
-    }
-
-    .proyecto-titulares h2 {
+    .galeria-header h2 {
       font-size: clamp(30px, 4vw, 48px);
       letter-spacing: -.03em;
-      margin: 0 0 8px 0;
-      transition: color 0.25s ease;
     }
 
-    .proyecto-titulares a:hover h2 {
-      color: var(--golden);
-    }
-
-    .proyecto-titulares span {
-      color: var(--muted);
-      font-size: 14px;
-      display: block;
-      line-height: 1.5;
-    }
-
-    /* GRID ANTES Y DESPUÉS (RECIBIDO / ENTREGADO) */
-    .comparativa-grid {
+    .galeria-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
       width: 100%;
     }
 
-    .panel-link {
+    .proyecto-card-link {
       display: block;
       text-decoration: none;
       color: inherit;
     }
 
-    .panel-comparativo {
+    .proyecto-cuadro {
       position: relative;
-      background: var(--dark-green);
+      width: 100%;
+      aspect-ratio: 1 / 1;
       border-radius: 2px;
       overflow: hidden;
-      aspect-ratio: 16 / 11;
+      background: var(--dark-green);
+      box-shadow: 0 10px 28px rgba(5,49,48,.06);
     }
 
-    .panel-comparativo img {
+    .proyecto-cuadro img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.4s ease;
+      transition: opacity 0.45s ease, transform 0.45s ease;
     }
 
-    .panel-link:hover .panel-comparativo img {
+    .proyecto-cuadro .img-plano {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .proyecto-cuadro .img-render {
+      opacity: 0;
+      z-index: 2;
+    }
+
+    .proyecto-card-link:hover .proyecto-cuadro .img-render {
+      opacity: 1;
       transform: scale(1.03);
     }
 
-    .panel-etiqueta {
+    .proyecto-card-link:hover .proyecto-cuadro .img-plano {
+      transform: scale(1.03);
+    }
+
+    .proyecto-overlay {
       position: absolute;
-      bottom: 24px;
-      left: 24px;
+      inset: 0;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      background: linear-gradient(to top, rgba(5,49,48,0.88) 0%, rgba(5,49,48,0.28) 45%, transparent 100%);
+      transition: background 0.35s ease;
+    }
+
+    .proyecto-card-link:hover .proyecto-overlay {
+      background: linear-gradient(to top, rgba(5,49,48,0.92) 0%, rgba(5,49,48,0.35) 50%, transparent 100%);
+    }
+
+    .proyecto-titulo-interno {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(24px, 2.8vw, 36px);
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.1;
+      margin: 0;
+      transition: color 0.3s ease;
+    }
+
+    .proyecto-card-link:hover .proyecto-titulo-interno {
       color: var(--golden);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .16em;
-      text-transform: uppercase;
-      z-index: 2;
     }
 
     /* SECCIÓN CONTÁCTAME FINAL (PANTALLA COMPLETA INDEPENDIENTE) */
@@ -375,10 +383,6 @@
         padding: 50px 0;
       }
 
-      .proyecto-bloque {
-        min-height: auto;
-      }
-
       .seccion-contacto {
         min-height: auto;
         padding: 80px 0;
@@ -394,11 +398,6 @@
       .circulo-item {
         width: 100%;
         max-width: 240px;
-      }
-
-      .comparativa-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
       }
     }
 
@@ -450,9 +449,21 @@
         font-size: 11px;
       }
 
-      .proyectos-wrapper {
-        padding: 10px 0 60px;
-        gap: 60px;
+      .galeria-section {
+        padding: 20px 0 60px;
+      }
+
+      .galeria-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .proyecto-overlay {
+        padding: 20px;
+      }
+
+      .proyecto-titulo-interno {
+        font-size: 24px;
       }
 
       .seccion-contacto {
@@ -503,7 +514,7 @@
     <section class="proceso-section revelar-seccion">
       <div class="proceso-header">
         <p class="numero">01 / Muestra</p>
-        <h1>Documentación Arquitectónica</h1>
+        <h1>Planos arquitectónicos</h1>
         <p class="intro-proceso">Planos técnicos claros y organizados.</p>
       </div>
 
@@ -511,115 +522,67 @@
       <div class="circulos-grid">
         <div class="circulo-item">
           <span class="circulo-numero">01</span>
-          <h2 class="circulo-titulo">Conocer</h2>
-          <div class="circulo-desc">Revisión de normativas, requerimientos y planos base para la documentación.</div>
+          <h2 class="circulo-titulo">Recepción</h2>
+          <div class="circulo-desc">Revisión de información base de la que partir y el software usado del modelo usado, recepción de detalles normativos y de rotulo.</div>
         </div>
 
         <div class="circulo-item">
           <span class="circulo-numero">02</span>
-          <h2 class="circulo-titulo">Preparar</h2>
-          <div class="circulo-desc">Configuración de plantillas de vistas, escalas y criterios de presentación.</div>
+          <h2 class="circulo-titulo">Conocer</h2>
+          <div class="circulo-desc">Reunión para establecimiento de listado de planos a entregar, plazos de entrega y contrato.</div>
         </div>
 
         <div class="circulo-item">
           <span class="circulo-numero">03</span>
-          <h2 class="circulo-titulo">Contratar</h2>
-          <div class="circulo-desc">Establecer plazos de entrega y listado de planos requeridos.</div>
+          <h2 class="circulo-titulo">Desarrollar</h2>
+          <div class="circulo-desc">Desarrollo de planos arquitectónicos y primera revisión para corroborar detalles.</div>
         </div>
 
         <div class="circulo-item">
           <span class="circulo-numero">04</span>
-          <h2 class="circulo-titulo">Modelar y revisar</h2>
-          <div class="circulo-desc">Generación de planimetría, detalles constructivos y revisiones de coherencia técnica.</div>
+          <h2 class="circulo-titulo">Revisar</h2>
+          <div class="circulo-desc">Segunda revisión de las correcciones subsanadas.</div>
         </div>
 
         <div class="circulo-item">
           <span class="circulo-numero">05</span>
           <h2 class="circulo-titulo">Entregar</h2>
-          <div class="circulo-desc">Entrega del set completo de planos listos para aprobación o ejecución.</div>
+          <div class="circulo-desc">Envío de documentos en los formatos establecidos al medio especificado por el cliente.</div>
         </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 2: PROYECTOS ESPECÍFICOS -->
-    <div class="proyectos-wrapper">
+    <!-- SECCIÓN 2: GALERÍA DE PROYECTOS (2 CUADROS EN FILA) -->
+    <section class="galeria-section revelar-seccion">
+      <div class="galeria-header">
+        <p class="numero">02 / Muestras</p>
+        <h2>Proyectos</h2>
+      </div>
 
-      <!-- PROYECTO 1 -->
-      <article class="proyecto-bloque revelar-seccion">
-        <div class="proyecto-titulares">
-          <p class="numero">02 / Proyecto</p>
-          <a href="documentacion-proyecto1.html">
-            <h2>Proyecto 1</h2>
-          </a>
-          <span>Ubicación</span>
-        </div>
-        <div class="comparativa-grid">
-          <a href="documentacion-proyecto1.html" class="panel-link">
-            <div class="panel-comparativo">
-              <img src="https://i.ibb.co/qLBtQMMq/2.jpg" alt="Proyecto 1 - Recibido">
-              <span class="panel-etiqueta">Recibido</span>
+      <div class="galeria-grid">
+        <!-- PROYECTO 1: Edificio UCH -->
+        <a href="documentacion-proyecto1.html" class="proyecto-card-link">
+          <article class="proyecto-cuadro">
+            <img class="img-plano" src="https://i.ibb.co/DP4yT35r/EDIFICIO-UCHUPAILLA-CORREGIDO-3.jpg" alt="Edificio UCH - Plano arquitectónico">
+            <img class="img-render" src="https://i.ibb.co/p6qTSbnk/Chat-GPT-Image-24-feb-2026-03-11-07-p-m-1.jpg" alt="Edificio UCH - Render">
+            <div class="proyecto-overlay">
+              <h2 class="proyecto-titulo-interno">Edificio UCH</h2>
             </div>
-          </a>
-          <a href="documentacion-proyecto1.html" class="panel-link">
-            <div class="panel-comparativo">
-              <img src="https://i.ibb.co/fzbYMnV8/E-3.png" alt="Proyecto 1 - Entregado">
-              <span class="panel-etiqueta">Entregado</span>
-            </div>
-          </a>
-        </div>
-      </article>
+          </article>
+        </a>
 
-      <!-- PROYECTO 2 -->
-      <article class="proyecto-bloque revelar-seccion">
-        <div class="proyecto-titulares">
-          <p class="numero">03 / Proyecto</p>
-          <a href="documentacion-proyecto2.html">
-            <h2>Proyecto 2</h2>
-          </a>
-          <span>Ubicación</span>
-        </div>
-        <div class="comparativa-grid">
-          <a href="documentacion-proyecto2.html" class="panel-link">
-            <div class="panel-comparativo">
-              <img src="https://i.ibb.co/gF95kmPN/3.jpg" alt="Proyecto 2 - Recibido">
-              <span class="panel-etiqueta">Recibido</span>
+        <!-- PROYECTO 2: Edificio RA -->
+        <a href="documentacion-proyecto2.html" class="proyecto-card-link">
+          <article class="proyecto-cuadro">
+            <img class="img-plano" src="https://i.ibb.co/XkVw2cj4/Edificio-RA-Planos-corregidos2-2.jpg" alt="Edificio RA - Plano arquitectónico">
+            <img class="img-render" src="https://i.ibb.co/mCwJXGnd/RENDER-Corregido.png" alt="Edificio RA - Render">
+            <div class="proyecto-overlay">
+              <h2 class="proyecto-titulo-interno">Edificio RA</h2>
             </div>
-          </a>
-          <a href="documentacion-proyecto2.html" class="panel-link">
-            <div class="panel-comparativo">
-              <img src="https://i.ibb.co/F45YGRWM/2.jpg" alt="Proyecto 2 - Entregado">
-              <span class="panel-etiqueta">Entregado</span>
-            </div>
-          </a>
-        </div>
-      </article>
-
-      <!-- PROYECTO 3 -->
-      <article class="proyecto-bloque revelar-seccion">
-        <div class="proyecto-titulares">
-          <p class="numero">04 / Proyecto</p>
-          <a href="documentacion-proyecto3.html">
-            <h2>Proyecto 3</h2>
-          </a>
-          <span>Ubicación</span>
-        </div>
-        <div class="comparativa-grid">
-          <a href="documentacion-proyecto3.html" class="panel-link">
-            <div class="panel-comparativo">
-              <img src="https://i.ibb.co/qLBtQMMq/2.jpg" alt="Proyecto 3 - Recibido">
-              <span class="panel-etiqueta">Recibido</span>
-            </div>
-          </a>
-          <a href="documentacion-proyecto3.html" class="panel-link">
-            <div class="panel-comparativo">
-              <img src="https://i.ibb.co/fzbYMnV8/E-3.png" alt="Proyecto 3 - Entregado">
-              <span class="panel-etiqueta">Entregado</span>
-            </div>
-          </a>
-        </div>
-      </article>
-
-    </div>
+          </article>
+        </a>
+      </div>
+    </section>
   </main>
 
   <!-- SECCIÓN CONTÁCTAME FINAL -->
@@ -634,19 +597,19 @@
           </svg>
         </a>
         <!-- LinkedIn -->
-        <a href="https://www.linkedin.com/in/kiannatvilla" target="_blank" class="boton-red" title="LinkedIn">
+        <a href="https://www.linkedin.com/in/kiannatvilla" target="_blank" rel="noopener noreferrer" class="boton-red" title="LinkedIn">
           <svg viewBox="0 0 24 24">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.7a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z"/>
           </svg>
         </a>
         <!-- Upwork -->
-        <a href="https://www.upwork.com/freelancers/~01ad400dcef444895c?mp_source=share" target="_blank" class="boton-red" title="Upwork">
+        <a href="https://www.upwork.com/freelancers/~01ad400dcef444895c?mp_source=share" target="_blank" rel="noopener noreferrer" class="boton-red" title="Upwork">
           <svg viewBox="0 0 24 24">
             <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-4.14 0-5.403 3.197-5.897 5.163-1.066-1.637-1.854-3.799-2.316-5.163H7.072v5.776c0 1.583-.872 2.748-2.327 2.748-1.454 0-2.327-1.165-2.327-2.748V5.021H0v5.776c0 3.109 2.115 5.568 5.031 5.568 2.917 0 5.032-2.459 5.032-5.568v-.764c.484 1.233 1.246 2.827 2.227 4.195l-1.39 6.262h3.288l.896-4.041c1.074.685 2.235 1.054 3.477 1.054 3.328 0 6.032-2.705 6.032-6.033 0-3.327-2.704-6.032-6.032-6.032z"/>
           </svg>
         </a>
         <!-- Behance -->
-        <a href="https://behance.net" target="_blank" class="boton-red" title="Behance">
+        <a href="https://www.behance.net/kiannatvilla" target="_blank" rel="noopener noreferrer" class="boton-red" title="Behance">
           <svg viewBox="0 0 24 24">
             <path d="M22 7h-7V5h7v2zm-1.8 4c-1.8 0-3.2 1.4-3.2 3.2s1.4 3.2 3.2 3.2c1.2 0 2.2-.6 2.7-1.6h-1.6c-.3.4-.7.6-1.1.6-.7 0-1.2-.4-1.4-1h4.3c0-.2.1-.5.1-.7 0-2.1-1.3-3.7-3-3.7zm-1.3 1.8c.2-.5.7-.8 1.3-.8.5 0 .9.3 1.1.8h-2.4zM7.5 17H2V5h5.8c2.2 0 3.7 1.2 3.7 3 0 1.2-.6 2.1-1.6 2.6 1.3.4 2.1 1.5 2.1 2.9 0 2-1.7 3.5-4.5 3.5zm-2.8-9.7v2.4h2.7c1 0 1.6-.5 1.6-1.2s-.6-1.2-1.6-1.2H4.7zm0 4.7v2.8h3c1.1 0 1.8-.6 1.8-1.4 0-.8-.7-1.4-1.8-1.4h-3z"/>
           </svg>
