@@ -206,7 +206,7 @@
       right: 0;
     }
 
-    /* ZONA CENTRAL PARA ABRIR A TAMAÑO ORIGINAL */
+    /* ZONA CENTRAL PARA ABRIR EN VENTANA */
     .carrusel-zona.centro {
       left: 22%;
       width: 56%;
@@ -248,7 +248,7 @@
       border-radius: 4px;
     }
 
-    /* MODAL LIGHTBOX PARA VER FOTO A TAMAÑO ORIGINAL */
+    /* MODAL LIGHTBOX AJUSTADO AL TAMAÑO DE LA VENTANA */
     .lightbox-modal {
       position: fixed;
       inset: 0;
@@ -257,8 +257,8 @@
       display: none;
       justify-content: center;
       align-items: center;
-      padding: 24px;
-      overflow: auto;
+      padding: 20px;
+      overflow: hidden;
       cursor: zoom-out;
     }
 
@@ -268,10 +268,11 @@
 
     .lightbox-modal img {
       display: block;
-      max-width: none;
-      max-height: none;
+      max-width: 100%;
+      max-height: 100%;
       width: auto;
       height: auto;
+      object-fit: contain;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
       border-radius: 2px;
       cursor: default;
@@ -430,6 +431,10 @@
         width: 64%;
       }
 
+      .lightbox-modal {
+        padding: 14px;
+      }
+
       .seccion-contacto {
         padding: 60px 0;
       }
@@ -495,17 +500,17 @@
         </div>
 
         <div class="carrusel-zona izquierda" onclick="controladorCarrusel(this, -1)" title="Anterior"></div>
-        <div class="carrusel-zona centro" onclick="abrirImagenOriginal(this)" title="Ver a tamaño original"></div>
+        <div class="carrusel-zona centro" onclick="abrirImagenVentana(this)" title="Ampliar en ventana"></div>
         <div class="carrusel-zona derecha" onclick="controladorCarrusel(this, 1)" title="Siguiente"></div>
         <div class="carrusel-indicadores"></div>
       </div>
     </section>
   </main>
 
-  <!-- VISOR A TAMAÑO ORIGINAL -->
-  <div class="lightbox-modal" id="lightboxModal" onclick="cerrarImagenOriginal(event)">
-    <button class="lightbox-cerrar" type="button" aria-label="Cerrar" onclick="cerrarImagenOriginal(event)">&times;</button>
-    <img id="lightboxImg" src="" alt="Vista a tamaño original">
+  <!-- VISOR AJUSTADO AL TAMAÑO DE LA VENTANA -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="cerrarImagenVentana(event)">
+    <button class="lightbox-cerrar" type="button" aria-label="Cerrar" onclick="cerrarImagenVentana(event)">&times;</button>
+    <img id="lightboxImg" src="" alt="Vista ampliada">
   </div>
 
   <!-- SECCIÓN CONTÁCTAME FINAL -->
@@ -546,7 +551,7 @@
     KIANNA T. VILLA • ARQUITECTA SOSTENIBLE
   </footer>
 
-  <!-- SCRIPTS: CARRUSEL, VISOR ORIGINAL Y ANIMACIONES DE TRANSICIÓN TIPO CANVA -->
+  <!-- SCRIPTS: CARRUSEL, VISOR DE VENTANA Y ANIMACIONES DE TRANSICIÓN TIPO CANVA -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const secciones = document.querySelectorAll('.revelar-seccion');
@@ -634,7 +639,7 @@
       }
     }
 
-    function abrirImagenOriginal(elementoZona) {
+    function abrirImagenVentana(elementoZona) {
       const frame = elementoZona.closest('.carrusel-frame');
       const index = frame.dataset.carruselIndex;
       const modal = document.getElementById('lightboxModal');
@@ -650,7 +655,7 @@
       }
     }
 
-    function cerrarImagenOriginal(event) {
+    function cerrarImagenVentana(event) {
       const modal = document.getElementById('lightboxModal');
       const modalImg = document.getElementById('lightboxImg');
       if (event.target === modal || event.target.classList.contains('lightbox-cerrar')) {
