@@ -248,7 +248,7 @@
       border-radius: 4px;
     }
 
-    /* MODAL LIGHTBOX AJUSTADO AL TAMAÑO DE LA VENTANA */
+    /* MODAL LIGHTBOX AJUSTADO AL TAMAÑO DE LA VENTANA CON LUPA ZOOM + / - */
     .lightbox-modal {
       position: fixed;
       inset: 0;
@@ -258,12 +258,20 @@
       justify-content: center;
       align-items: center;
       padding: 20px;
-      overflow: hidden;
+      overflow: auto;
       cursor: zoom-out;
     }
 
     .lightbox-modal.abierto {
       display: flex;
+    }
+
+    .lightbox-modal.con-zoom {
+      cursor: grab;
+    }
+
+    .lightbox-modal.arrastrando {
+      cursor: grabbing;
     }
 
     .lightbox-modal img {
@@ -275,31 +283,61 @@
       object-fit: contain;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
       border-radius: 2px;
+      transform-origin: center center;
+      transition: transform 0.2s ease-out;
       cursor: default;
+      user-select: none;
     }
 
-    .lightbox-cerrar {
+    .lightbox-modal.arrastrando img {
+      transition: none;
+    }
+
+    .lightbox-controles {
       position: fixed;
       top: 20px;
       right: 24px;
       z-index: 2010;
-      width: 44px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-btn {
+      min-width: 44px;
       height: 44px;
+      padding: 0 12px;
       border-radius: 50%;
       border: 1px solid rgba(221, 224, 255, 0.45);
-      background: rgba(5, 49, 48, 0.85);
+      background: rgba(5, 49, 48, 0.88);
       color: var(--light-purple);
       font-family: 'DM Sans', Arial, sans-serif;
-      font-size: 22px;
+      font-size: 16px;
+      font-weight: 700;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
       cursor: pointer;
       transition: all 0.25s ease;
     }
 
-    .lightbox-cerrar:hover {
+    .lightbox-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .lightbox-btn.reset-btn {
+      border-radius: 22px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .lightbox-btn:hover {
       border-color: var(--golden);
       background: var(--golden);
       color: var(--dark-green);
@@ -435,6 +473,18 @@
         padding: 14px;
       }
 
+      .lightbox-controles {
+        top: 14px;
+        right: 14px;
+        gap: 8px;
+      }
+
+      .lightbox-btn {
+        min-width: 38px;
+        height: 38px;
+        font-size: 15px;
+      }
+
       .seccion-contacto {
         padding: 60px 0;
       }
@@ -471,7 +521,7 @@
   <main class="contenedor">
     <section class="seccion-carrusel-principal revelar-seccion">
       <div class="encabezado-proyecto">
-        <p class="numero">PROYECTO EN ARCHICAD</p>
+        <p class="numero">01 / MUESTRA</p>
         <h1>Edificio UCH</h1>
       </div>
 
@@ -507,10 +557,19 @@
     </section>
   </main>
 
-  <!-- VISOR AJUSTADO AL TAMAÑO DE LA VENTANA -->
+  <!-- VISOR AJUSTADO AL TAMAÑO DE LA VENTANA CON LUPA ZOOM + / - -->
   <div class="lightbox-modal" id="lightboxModal" onclick="cerrarImagenVentana(event)">
-    <button class="lightbox-cerrar" type="button" aria-label="Cerrar" onclick="cerrarImagenVentana(event)">&times;</button>
-    <img id="lightboxImg" src="" alt="Vista ampliada">
+    <div class="lightbox-controles" onclick="event.stopPropagation()">
+      <button class="lightbox-btn" type="button" title="Acercar (Zoom +)" aria-label="Acercar" onclick="ajustarZoom(0.35)">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm.5-7H9v2H7v1h2v2h1v-2h2V9h-2V7z"/></svg>
+      </button>
+      <button class="lightbox-btn" type="button" title="Alejar (Zoom -)" aria-label="Alejar" onclick="ajustarZoom(-0.35)">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM7 9v1h5V9H7z"/></svg>
+      </button>
+      <button class="lightbox-btn reset-btn" type="button" id="zoomPorcentaje" title="Restablecer zoom" onclick="resetearZoom()">100%</button>
+      <button class="lightbox-btn" type="button" aria-label="Cerrar" title="Cerrar" onclick="cerrarImagenVentana(event)">&times;</button>
+    </div>
+    <img id="lightboxImg" src="" alt="Vista ampliada" onclick="event.stopPropagation()">
   </div>
 
   <!-- SECCIÓN CONTÁCTAME FINAL -->
@@ -551,7 +610,7 @@
     KIANNA T. VILLA • ARQUITECTA SOSTENIBLE
   </footer>
 
-  <!-- SCRIPTS: CARRUSEL, VISOR DE VENTANA Y ANIMACIONES DE TRANSICIÓN TIPO CANVA -->
+  <!-- SCRIPTS: CARRUSEL, VISOR CON LUPA Y ANIMACIONES DE TRANSICIÓN TIPO CANVA -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const secciones = document.querySelectorAll('.revelar-seccion');
@@ -639,6 +698,49 @@
       }
     }
 
+    let escalaZoom = 1;
+    let posX = 0;
+    let posY = 0;
+    let arrastrando = false;
+    let inicioX = 0;
+    let inicioY = 0;
+
+    function aplicarTransformacionZoom() {
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const etiquetaZoom = document.getElementById('zoomPorcentaje');
+
+      if (escalaZoom <= 1) {
+        escalaZoom = 1;
+        posX = 0;
+        posY = 0;
+        modal.classList.remove('con-zoom');
+        modalImg.style.cursor = 'default';
+      } else {
+        modal.classList.add('con-zoom');
+        modalImg.style.cursor = 'grab';
+      }
+
+      modalImg.style.transform = `translate(${posX}px, ${posY}px) scale(${escalaZoom})`;
+      etiquetaZoom.textContent = `${Math.round(escalaZoom * 100)}%`;
+    }
+
+    function ajustarZoom(delta) {
+      escalaZoom = Math.min(4, Math.max(1, Number((escalaZoom + delta).toFixed(2))));
+      if (escalaZoom === 1) {
+        posX = 0;
+        posY = 0;
+      }
+      aplicarTransformacionZoom();
+    }
+
+    function resetearZoom() {
+      escalaZoom = 1;
+      posX = 0;
+      posY = 0;
+      aplicarTransformacionZoom();
+    }
+
     function abrirImagenVentana(elementoZona) {
       const frame = elementoZona.closest('.carrusel-frame');
       const index = frame.dataset.carruselIndex;
@@ -648,6 +750,7 @@
       if (instanciasCarruseles[index]) {
         const datosImg = instanciasCarruseles[index].obtenerImagenActiva();
         if (datosImg) {
+          resetearZoom();
           modalImg.src = datosImg.src;
           modalImg.alt = datosImg.alt;
           modal.classList.add('abierto');
@@ -658,11 +761,40 @@
     function cerrarImagenVentana(event) {
       const modal = document.getElementById('lightboxModal');
       const modalImg = document.getElementById('lightboxImg');
-      if (event.target === modal || event.target.classList.contains('lightbox-cerrar')) {
+      if (event.target === modal || event.target.closest('.lightbox-btn[aria-label="Cerrar"]')) {
         modal.classList.remove('abierto');
         modalImg.src = '';
+        resetearZoom();
       }
     }
+
+    const modalLightbox = document.getElementById('lightboxModal');
+    const imgLightbox = document.getElementById('lightboxImg');
+
+    imgLightbox.addEventListener('mousedown', (e) => {
+      if (escalaZoom <= 1) return;
+      arrastrando = true;
+      modalLightbox.classList.add('arrastrando');
+      imgLightbox.style.cursor = 'grabbing';
+      inicioX = e.clientX - posX;
+      inicioY = e.clientY - posY;
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!arrastrando) return;
+      posX = e.clientX - inicioX;
+      posY = e.clientY - inicioY;
+      aplicarTransformacionZoom();
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (!arrastrando) return;
+      arrastrando = false;
+      modalLightbox.classList.remove('arrastrando');
+      if (escalaZoom > 1) {
+        imgLightbox.style.cursor = 'grab';
+      }
+    });
 
     document.addEventListener('keydown', (event) => {
       if (event.key === 'Escape') {
@@ -670,6 +802,7 @@
         const modalImg = document.getElementById('lightboxImg');
         modal.classList.remove('abierto');
         modalImg.src = '';
+        resetearZoom();
       }
     });
   </script>
