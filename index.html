@@ -210,8 +210,8 @@
 
     .tarjetas {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
     }
 
     .tarjeta {
@@ -255,7 +255,7 @@
     .muestras-grid {
       display: grid;
       grid-template-columns: 1fr 1.65fr;
-      gap: 20px;
+      gap: 24px;
       align-items: flex-end;
     }
 
@@ -287,9 +287,14 @@
 
     .secundarias {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      align-items: flex-end;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      width: 100%;
+    }
+
+    .secundarias > a {
+      display: block;
+      width: 100%;
     }
 
     .card-frame {
@@ -305,7 +310,7 @@
     }
 
     .card-frame-secundaria {
-      aspect-ratio: 9 / 16;
+      aspect-ratio: 4 / 3;
     }
 
     .card-frame img {
@@ -326,7 +331,7 @@
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      padding: 16px 12px;
+      padding: 16px 14px;
       background: linear-gradient(to top, rgba(5,49,48,0.88) 0%, rgba(5,49,48,0.35) 45%, transparent 100%);
       color: var(--white);
     }
@@ -687,7 +692,7 @@
             <span class="italica">Proyectos Arquitectónicos</span>
           </h1>
           <p class="descripcion">
-            Apoyo a estudios de arquitectura residencial con levantamiento 3D, documentación constructiva, diseño de mobiliario y diseño de interiores.</p>
+            Apoyo a estudios de arquitectura residencial con levantamiento 3D y documentación constructiva.</p>
           <a class="boton" href="#hablemos">Hablemos</a>
         </div>
         <div class="imagen-hero">
@@ -720,18 +725,6 @@
           <h2>Documentación arquitectónica</h2>
           <p>Apoyo en planos técnicos, documentación constructiva y materiales complementarios para construcción.</p>
         </article>
-
-        <article class="tarjeta">
-          <span class="tarjeta-numero">03</span>
-          <h2>Diseño de interiores</h2>
-          <p>Realizo el diseño de espacios interiores considerando funcionalidad, requerimientos de diseño y condiciones existentes.</p>
-        </article>
-
-        <article class="tarjeta">
-          <span class="tarjeta-numero">04</span>
-          <h2>Diseño de mobiliario</h2>
-          <p>Desarrollo propuestas y modelos de mobiliario integrados a las necesidades del espacio (cocina, sala, etc).</p>
-        </article>
       </div>
     </main>
   </section>
@@ -762,35 +755,24 @@
         </div>
 
         <div class="secundarias">
-          <!-- Documentación -> documentacion.html -->
+          <!-- Levantamiento de modelo 3D -> modelado.html -->
+          <a href="muestras/modelado.html" style="text-decoration: none; color: inherit;">
+            <article class="card-frame card-frame-secundaria">
+              <img src="https://i.ibb.co/gF95kmPN/3.jpg" alt="Muestra de levantamiento de modelo 3D">
+              <div class="card-overlay">
+                <h2>Levantamiento de modelo 3D</h2>
+                <p>Modelado 3D a partir de información base del proyecto.</p>
+              </div>
+            </article>
+          </a>
+
+          <!-- Documentación arquitectónica -> documentacion.html -->
           <a href="muestras/documentacion.html" style="text-decoration: none; color: inherit;">
             <article class="card-frame card-frame-secundaria">
               <img src="https://i.ibb.co/qLBtQMMq/2.jpg" alt="Muestra de documentación arquitectónica">
               <div class="card-overlay">
-                <h2>Documentación</h2>
+                <h2>Documentación arquitectónica</h2>
                 <p>Planos técnicos y documentación arquitectónica.</p>
-              </div>
-            </article>
-          </a>
-
-          <!-- Diseño de interiores -> disenointeriores.html -->
-          <a href="muestras/disenointeriores.html" style="text-decoration: none; color: inherit;">
-            <article class="card-frame card-frame-secundaria">
-              <img src="https://i.ibb.co/gF95kmPN/3.jpg" alt="Muestra de diseño de interiores">
-              <div class="card-overlay">
-                <h2>Diseño de interiores</h2>
-                <p>Distribución funcional de espacios residenciales.</p>
-              </div>
-            </article>
-          </a>
-
-          <!-- Modelado de mobiliario -> mobiliario.html -->
-          <a href="muestras/mobiliario.html" style="text-decoration: none; color: inherit;">
-            <article class="card-frame card-frame-secundaria">
-              <img src="https://i.ibb.co/F45YGRWM/2.jpg" alt="Muestra de modelado de mobiliario">
-              <div class="card-overlay">
-                <h2>Modelado de mobiliario</h2>
-                <p>Diseño y modelado de mobiliario integrado.</p>
               </div>
             </article>
           </a>
@@ -798,7 +780,7 @@
       </div>
     </div>
   </main>
-</section> 
+</section>
 
   <!-- 4. SOBRE MÍ -->
   <section class="sobre revelar-seccion" id="sobre-mi">
@@ -812,7 +794,7 @@
         <h1>Hola, soy Kianna!</h1>
 
         <p class="descripcion-sobre">
-          Soy Arquitecta Sostenible especializada en proyectos residenciales, con dos años de experiencia transformando ideas en documentación técnica precisa. Me enfoco en el modelado 3D, planos, detalles constructivos, diseño interior y mobiliario.
+          Soy Arquitecta Sostenible especializada en proyectos residenciales, con dos años de experiencia transformando ideas en documentación técnica precisa. Me enfoco en el modelado 3D, planos y detalles constructivos.
         </p>
 
         <p class="descripcion-sobre">
@@ -829,8 +811,6 @@
              <span class="herramienta">Archicad</span>
           <span class="herramienta">D5 - Render</span>
           <span class="herramienta">Documentación técnica</span>
-          <span class="herramienta">Diseño de interiores</span>
-          <span class="herramienta">Mobiliario</span>
           <span class="herramienta">Modelado 3D</span>
         </div>
       </div>
