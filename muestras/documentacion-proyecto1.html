@@ -248,6 +248,47 @@
       border-radius: 4px;
     }
 
+    /* MINIATURAS PEQUEÑAS DEBAJO DEL CARRUSEL ALINEADAS A LA IZQUIERDA */
+    .carrusel-miniaturas {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .miniatura-item {
+      width: 52px;
+      height: 38px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--dark-green);
+      cursor: pointer;
+      opacity: 0.68;
+      transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .miniatura-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .miniatura-item:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .miniatura-item.activa {
+      opacity: 1;
+      border-color: var(--golden);
+      box-shadow: 0 0 0 1px var(--golden);
+    }
+
     /* MODAL LIGHTBOX AJUSTADO AL TAMAÑO DE LA VENTANA CON LUPA ZOOM + / - */
     .lightbox-modal {
       position: fixed;
@@ -469,6 +510,16 @@
         width: 64%;
       }
 
+      .carrusel-miniaturas {
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .miniatura-item {
+        width: 44px;
+        height: 32px;
+      }
+
       .lightbox-modal {
         padding: 14px;
       }
@@ -521,7 +572,7 @@
   <main class="contenedor">
     <section class="seccion-carrusel-principal revelar-seccion">
       <div class="encabezado-proyecto">
-        <p class="numero">PROYECTO EN ARCHICAD</p>
+        <p class="numero">01 / MUESTRA</p>
         <h1>Edificio UCH</h1>
       </div>
 
@@ -554,6 +605,9 @@
         <div class="carrusel-zona derecha" onclick="controladorCarrusel(this, 1)" title="Siguiente"></div>
         <div class="carrusel-indicadores"></div>
       </div>
+
+      <!-- MINIATURAS PEQUEÑAS ALINEADAS A LA IZQUIERDA -->
+      <div class="carrusel-miniaturas" aria-label="Seleccionar fotografía del carrusel"></div>
     </section>
   </main>
 
@@ -610,7 +664,7 @@
     KIANNA T. VILLA • ARQUITECTA SOSTENIBLE
   </footer>
 
-  <!-- SCRIPTS: CARRUSEL, VISOR CON LUPA Y ANIMACIONES DE TRANSICIÓN TIPO CANVA -->
+  <!-- SCRIPTS: CARRUSEL, MINIATURAS, VISOR CON LUPA Y ANIMACIONES DE TRANSICIÓN TIPO CANVA -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
       const secciones = document.querySelectorAll('.revelar-seccion');
@@ -636,6 +690,7 @@
     document.querySelectorAll('.carrusel-frame').forEach((frame, index) => {
       const slides = frame.querySelectorAll('.carrusel-slide-item');
       const contenedorIndicadores = frame.querySelector('.carrusel-indicadores');
+      const contenedorMiniaturas = frame.parentElement.querySelector('.carrusel-miniaturas');
 
       if (slides.length <= 1) return;
 
@@ -644,11 +699,36 @@
 
       slides[0].classList.add('activa');
 
-      slides.forEach((_, i) => {
+      const miniaturas = [];
+
+      slides.forEach((slide, i) => {
         const punto = document.createElement('div');
         punto.classList.add('carrusel-punto');
         if (i === 0) punto.classList.add('activo');
         contenedorIndicadores.appendChild(punto);
+
+        if (contenedorMiniaturas) {
+          const imgSlide = slide.querySelector('img');
+          const btnMini = document.createElement('button');
+          btnMini.type = 'button';
+          btnMini.classList.add('miniatura-item');
+          if (i === 0) btnMini.classList.add('activa');
+          btnMini.setAttribute('aria-label', `Ver foto ${i + 1}`);
+
+          const imgMini = document.createElement('img');
+          imgMini.src = imgSlide ? imgSlide.src : '';
+          imgMini.alt = `Miniatura ${i + 1}`;
+          btnMini.appendChild(imgMini);
+
+          btnMini.addEventListener('click', () => {
+            pararTimer();
+            actualizarSlide(i);
+            iniciarTimer();
+          });
+
+          contenedorMiniaturas.appendChild(btnMini);
+          miniaturas.push(btnMini);
+        }
       });
 
       const puntos = contenedorIndicadores.querySelectorAll('.carrusel-punto');
@@ -656,11 +736,13 @@
       function actualizarSlide(nuevoIndice) {
         slides[indiceActual].classList.remove('activa');
         puntos[indiceActual].classList.remove('activo');
+        if (miniaturas[indiceActual]) miniaturas[indiceActual].classList.remove('activa');
 
         indiceActual = (nuevoIndice + slides.length) % slides.length;
 
         slides[indiceActual].classList.add('activa');
         puntos[indiceActual].classList.add('activo');
+        if (miniaturas[indiceActual]) miniaturas[indiceActual].classList.add('activa');
       }
 
       function iniciarTimer() {
@@ -678,6 +760,11 @@
         mover: (direccion) => {
           pararTimer();
           actualizarSlide(indiceActual + direccion);
+          iniciarTimer();
+        },
+        irA: (nuevoIndice) => {
+          pararTimer();
+          actualizarSlide(nuevoIndice);
           iniciarTimer();
         },
         obtenerImagenActiva: () => {
