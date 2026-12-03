@@ -22,7 +22,7 @@
       scroll-behavior: smooth;
     }
 
-    * {
+- {
       box-sizing: border-box;
     }
 
@@ -80,14 +80,13 @@
       line-height: 1.08;
     }
 
-    /* ETIQUETA DORADA EXACTA DE LA HOME */
-    .contenido-bloque .numero {
-      margin: 0 0 14px 0 !important;
-      color: var(--golden) !important;
-      font-size: 11px !important;
-      font-weight: 700 !important;
-      letter-spacing: .16em !important;
-      text-transform: uppercase !important;
+    .numero {
+      margin: 0 0 12px 0;
+      color: var(--golden);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
     }
 
     /* ANIMACIÓN TIPO CANVA AL HACER SCROLL */
@@ -103,120 +102,90 @@
       transform: translateY(0);
     }
 
-    /* ESTRUCTURA DE CADA SECCIÓN DE PROYECTO */
-    .seccion-proyecto {
+    /* SECCIÓN PRINCIPAL DEL CARRUSEL DE PÁGINA COMPLETA */
+    .seccion-carrusel-principal {
       min-height: calc(100vh - 65px);
       display: flex;
-      align-items: center;
-      padding: 60px 0;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 0 60px;
     }
 
-    .grid-proyecto {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      gap: clamp(40px, 6vw, 80px);
-      width: 100%;
+    .encabezado-proyecto {
+      margin-bottom: 24px;
+      text-align: left;
     }
 
-    /* DISPOSICIÓN INVERTIDA PARA REALIZADO */
-    .grid-proyecto.invertido {
-      grid-template-areas: "imagen texto";
-    }
-
-    .grid-proyecto.invertido .contenido-bloque {
-      grid-area: texto;
-      text-align: right;
-    }
-
-    .grid-proyecto.invertido .carrusel-frame {
-      grid-area: imagen;
-    }
-
-    /* ESTILOS DE TEXTO Y CONTENIDO */
-    .contenido-bloque h1 {
-      font-size: clamp(34px, 4.5vw, 56px);
+    .encabezado-proyecto h1 {
+      font-size: clamp(32px, 4.2vw, 52px);
       letter-spacing: -.03em;
       color: var(--dark-green);
-      margin: 0 0 18px 0;
     }
 
-    .contenido-bloque h3 {
-      font-family: 'DM Sans', Arial, sans-serif;
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--dark-green);
-      margin: 0 0 10px 0;
-    }
-
-    .contenido-bloque p {
-      margin: 0 0 16px 0;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.6;
-    }
-
-    /* BOTÓN BEHANCE INTEGRADO */
-    .behance-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 12px;
-      padding: 10px 18px;
-      border: 1px solid var(--dark-green);
-      border-radius: 2px;
-      color: var(--dark-green);
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      transition: all 0.25s ease;
-    }
-
-    .behance-link svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    .behance-link:hover {
-      background: var(--dark-green);
-      color: var(--light-purple);
-      border-color: var(--dark-green);
-    }
-
-    /* FRAME DE IMAGEN TIPO CANVA CON ZONAS LATERALES Y INDICADORES RECTÁNGULO/CÍRCULO */
+    /* FRAME DE IMAGEN TIPO CANVA CON ZONAS LATERALES E INDICADORES */
     .carrusel-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 10;
+      max-height: 76vh;
       border-radius: 2px;
       overflow: hidden;
       background: var(--dark-green);
-      box-shadow: 0 10px 28px rgba(5,49,48,.06);
+      box-shadow: 0 12px 32px rgba(5,49,48,.12);
       user-select: none;
       touch-action: pan-y;
     }
 
-    .carrusel-slide {
+    .carrusel-slide-item {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      object-fit: cover;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.8s ease-in-out, transform 0.4s ease;
+      transition: opacity 0.8s ease-in-out;
+      z-index: 1;
     }
 
-    .carrusel-slide.activa {
+    .carrusel-slide-item.activa {
       opacity: 1;
       pointer-events: auto;
+      z-index: 2;
     }
 
-    .carrusel-frame:hover .carrusel-slide.activa {
-      transform: scale(1.03);
+    .carrusel-slide-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .carrusel-frame:hover .carrusel-slide-item.activa img {
+      transform: scale(1.02);
+    }
+
+    /* DESCRIPCIÓN EN LA PARTE BAJA (SOLO EN FOTOS QUE TIENEN TEXTO) */
+    .carrusel-caption {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 28px 28px 46px;
+      background: linear-gradient(to top, rgba(5,49,48,0.68) 0%, rgba(5,49,48,0.28) 65%, transparent 100%);
+      color: var(--white);
+      font-family: 'DM Sans', Arial, sans-serif;
+      font-size: clamp(13px, 1.15vw, 15px);
+      line-height: 1.55;
+      z-index: 4;
+      pointer-events: none;
+      transition: background 0.35s ease, backdrop-filter 0.35s ease, padding 0.35s ease;
+    }
+
+    .carrusel-frame:hover .carrusel-caption {
+      background: linear-gradient(to top, rgba(3,37,35,0.88) 0%, rgba(5,49,48,0.62) 72%, rgba(5,49,48,0.18) 100%);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
     /* ZONAS CLICKEABLES LATERALES */
@@ -224,7 +193,7 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 50%;
+      width: 22%;
       z-index: 5;
       cursor: pointer;
     }
@@ -235,6 +204,14 @@
 
     .carrusel-zona.derecha {
       right: 0;
+    }
+
+    /* ZONA CENTRAL PARA ABRIR EN VENTANA */
+    .carrusel-zona.centro {
+      left: 22%;
+      width: 56%;
+      z-index: 5;
+      cursor: zoom-in;
     }
 
     /* INDICADORES INFERIORES */
@@ -251,14 +228,15 @@
       pointer-events: none;
     }
 
-    .carrusel-frame:hover .carrusel-indicadores {
+    .carrusel-frame:hover .carrusel-indicadores,
+    .carrusel-frame.mostrar-indicadores .carrusel-indicadores {
       opacity: 1;
     }
 
     .carrusel-punto {
       width: 8px;
       height: 8px;
-      background: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.45);
       border-radius: 50%;
       transition: all 0.3s ease;
     }
@@ -268,6 +246,142 @@
       height: 8px;
       background: var(--golden);
       border-radius: 4px;
+    }
+
+    /* MINIATURAS PEQUEÑAS DEBAJO DEL CARRUSEL ALINEADAS A LA IZQUIERDA */
+    .carrusel-miniaturas {
+      display: flex;
+      justify-content: flex-start;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .miniatura-item {
+      width: 52px;
+      height: 38px;
+      padding: 0;
+      border: 2px solid transparent;
+      border-radius: 2px;
+      overflow: hidden;
+      background: var(--dark-green);
+      cursor: pointer;
+      opacity: 0.68;
+      transition: opacity 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .miniatura-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .miniatura-item:hover {
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .miniatura-item.activa {
+      opacity: 1;
+      border-color: var(--golden);
+      box-shadow: 0 0 0 1px var(--golden);
+    }
+
+    /* MODAL LIGHTBOX AJUSTADO AL TAMAÑO DE LA VENTANA CON LUPA ZOOM + / - */
+    .lightbox-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(3, 37, 35, 0.94);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      overflow: auto;
+      cursor: zoom-out;
+    }
+
+    .lightbox-modal.abierto {
+      display: flex;
+    }
+
+    .lightbox-modal.con-zoom {
+      cursor: grab;
+    }
+
+    .lightbox-modal.arrastrando {
+      cursor: grabbing;
+    }
+
+    .lightbox-modal img {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+      border-radius: 2px;
+      transform-origin: center center;
+      transition: transform 0.2s ease-out;
+      cursor: default;
+      user-select: none;
+    }
+
+    .lightbox-modal.arrastrando img {
+      transition: none;
+    }
+
+    .lightbox-controles {
+      position: fixed;
+      top: 20px;
+      right: 24px;
+      z-index: 2010;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lightbox-btn {
+      min-width: 44px;
+      height: 44px;
+      padding: 0 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(221, 224, 255, 0.45);
+      background: rgba(5, 49, 48, 0.88);
+      color: var(--light-purple);
+      font-family: 'DM Sans', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .lightbox-btn svg {
+      width: 16px;
+      height: 16px;
+      fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    .lightbox-btn.reset-btn {
+      border-radius: 22px;
+      font-size: 12px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .lightbox-btn:hover {
+      border-color: var(--golden);
+      background: var(--golden);
+      color: var(--dark-green);
     }
 
     /* SECCIÓN CONTÁCTAME FINAL */
@@ -337,33 +451,19 @@
 
     /* ADAPTACIÓN MÓVIL Y TABLET */
     @media (max-width: 900px) {
-      .seccion-proyecto {
+      .seccion-carrusel-principal {
         min-height: auto;
-        padding: 50px 0;
+        padding: 40px 0 50px;
+      }
+
+      .carrusel-frame {
+        aspect-ratio: 4 / 3;
+        max-height: none;
       }
 
       .seccion-contacto {
         min-height: auto;
         padding: 80px 0;
-      }
-
-      .grid-proyecto, .grid-proyecto.invertido {
-        grid-template-columns: 1fr;
-        grid-template-areas: none;
-        gap: 32px;
-      }
-
-      .grid-proyecto.invertido .contenido-bloque {
-        grid-area: auto;
-        text-align: left;
-      }
-
-      .grid-proyecto.invertido .carrusel-frame {
-        grid-area: auto;
-      }
-
-      .contenido-bloque h1 {
-        font-size: clamp(34px, 8vw, 44px);
       }
     }
 
@@ -378,8 +478,62 @@
         width: min(100% - 28px, 560px);
       }
 
-      .seccion-proyecto {
-        padding: 40px 0;
+      .seccion-carrusel-principal {
+        padding: 28px 0 40px;
+      }
+
+      .encabezado-proyecto {
+        margin-bottom: 18px;
+      }
+
+      .encabezado-proyecto h1 {
+        font-size: clamp(28px, 8vw, 38px);
+      }
+
+      .carrusel-frame {
+        aspect-ratio: 4 / 3;
+      }
+
+      .carrusel-caption {
+        padding: 20px 16px 40px;
+        font-size: 13px;
+        line-height: 1.45;
+      }
+
+      .carrusel-zona.izquierda,
+      .carrusel-zona.derecha {
+        width: 18%;
+      }
+
+      .carrusel-zona.centro {
+        left: 18%;
+        width: 64%;
+      }
+
+      .carrusel-miniaturas {
+        gap: 6px;
+        margin-top: 10px;
+      }
+
+      .miniatura-item {
+        width: 44px;
+        height: 32px;
+      }
+
+      .lightbox-modal {
+        padding: 14px;
+      }
+
+      .lightbox-controles {
+        top: 14px;
+        right: 14px;
+        gap: 8px;
+      }
+
+      .lightbox-btn {
+        min-width: 38px;
+        height: 38px;
+        font-size: 15px;
       }
 
       .seccion-contacto {
@@ -416,104 +570,87 @@
   </nav>
 
   <main class="contenedor">
-
-    <!-- 1. BLOQUE RECIBIDO -->
-    <section class="seccion-proyecto revelar-seccion">
-      <div class="grid-proyecto">
-        <div class="contenido-bloque">
-          <p class="numero">01 / MUESTRA</p>
-          <h1>RECIBIDO</h1>
-          <h3>¿Qué recibí?</h3>
-          <p>Recibí un boceto / DWG preliminar con las intenciones iniciales del cliente para el desarrollo técnico del modelo.</p>
-        </div>
-        <!-- FRAME CARRUSEL DE IMÁGENES -->
-        <div class="carrusel-frame">
-          <img class="carrusel-slide activa" src="https://i.ibb.co/qLBtQMMq/2.jpg" alt="Recibido - Imagen 1">
-          <img class="carrusel-slide" src="https://i.ibb.co/gF95kmPN/3.jpg" alt="Recibido - Imagen 2">
-          <div class="carrusel-zona izquierda" onclick="controladorCarrusel(this, -1)"></div>
-          <div class="carrusel-zona derecha" onclick="controladorCarrusel(this, 1)"></div>
-          <div class="carrusel-indicadores"></div>
-        </div>
+    <section class="seccion-carrusel-principal revelar-seccion">
+      <div class="encabezado-proyecto">
+        <p class="numero">PROYECTO EN ARCHICAD</p>
+        <h1>Edificio RA</h1>
       </div>
-    </section>
 
-    <!-- 2. BLOQUE REALIZADO -->
-    <section class="seccion-proyecto revelar-seccion">
-      <div class="grid-proyecto invertido">
-        <div class="contenido-bloque">
-          <p class="numero">01 / MUESTRA</p>
-          <h1>REALIZADO</h1>
-          <h3>¿Qué hice? / ¿Cómo trabajé y revisé?</h3>
-          <p><strong>Qué observaste:</strong> Identificación de interferencias constructivas y optimización de espacios funcionales.</p>
-          <p><strong>Cómo lo comunicaste:</strong> Coordinación fluida y directa mediante reportes visuales y anotaciones claras.</p>
-          <p><strong>Modificaciones incorporadas:</strong> Ajustes integrados tras la revisión conjunta para garantizar precisión en Revit.</p>
+      <!-- CARRUSEL DE PÁGINA COMPLETA -->
+      <div class="carrusel-frame mostrar-indicadores">
+        <div class="carrusel-slide-item activa">
+          <img src="https://i.ibb.co/ZPQ5CYz/Edificio-RA-Planos-corregidos2-1.jpg" alt="Edificio RA - Imagen 1">
+          <div class="carrusel-caption">Previamente se trabajó con el cliente el levantamiento 3D en Archicad, partimos del modelo para configurar y sacar vistas (plantas, fachadas, cortes, detalles constructivos).</div>
         </div>
-        <!-- FRAME CARRUSEL DE IMÁGENES -->
-        <div class="carrusel-frame">
-          <img class="carrusel-slide activa" src="https://i.ibb.co/F45YGRWM/2.jpg" alt="Realizado - Imagen 1">
-          <img class="carrusel-slide" src="https://i.ibb.co/fzbYMnV8/E-3.png" alt="Realizado - Imagen 2">
-          <div class="carrusel-zona izquierda" onclick="controladorCarrusel(this, -1)"></div>
-          <div class="carrusel-zona derecha" onclick="controladorCarrusel(this, 1)"></div>
-          <div class="carrusel-indicadores"></div>
+
+        <div class="carrusel-slide-item">
+          <img src="https://i.ibb.co/XkVw2cj4/Edificio-RA-Planos-corregidos2-2.jpg" alt="Edificio RA - Imagen 2">
+          <div class="carrusel-caption">El cliente nos proporcionó el rótulo y formato de hoja de los planos.</div>
         </div>
+
+        <div class="carrusel-slide-item">
+          <img src="https://i.ibb.co/0yFwMjBP/Edificio-RA-Planos-corregidos2-3.jpg" alt="Edificio RA - Imagen 3">
+        </div>
+
+        <div class="carrusel-slide-item">
+          <img src="https://i.ibb.co/zWxwhh68/Edificio-RA-Planos-corregidos2-4.jpg" alt="Edificio RA - Imagen 4">
+        </div>
+
+        <div class="carrusel-slide-item">
+          <img src="https://i.ibb.co/BKq7dQSW/Render-final2.png" alt="Edificio RA - Imagen 5">
+        </div>
+
+        <div class="carrusel-zona izquierda" onclick="controladorCarrusel(this, -1)" title="Anterior"></div>
+        <div class="carrusel-zona centro" onclick="abrirImagenVentana(this)" title="Ampliar en ventana"></div>
+        <div class="carrusel-zona derecha" onclick="controladorCarrusel(this, 1)" title="Siguiente"></div>
+        <div class="carrusel-indicadores"></div>
       </div>
-    </section>
 
-    <!-- 3. BLOQUE ENTREGADO -->
-    <section class="seccion-proyecto revelar-seccion">
-      <div class="grid-proyecto">
-        <div class="contenido-bloque">
-          <p class="numero">01 / MUESTRA</p>
-          <h1>ENTREGADO</h1>
-          <h3>¿Qué entregué?</h3>
-          <p>Entrega del modelo BIM organizado en Revit, planos arquitectónicos detallados y documentación técnica lista para ejecución.</p>
-          
-          <!-- ENLACE Y LOGO DE BEHANCE -->
-          <a href="https://www.behance.net" target="_blank" class="behance-link">
-            <svg viewBox="0 0 24 24">
-              <path d="M22 7h-7V5h7v2zm-1.8 4c-1.8 0-3.2 1.4-3.2 3.2s1.4 3.2 3.2 3.2c1.2 0 2.2-.6 2.7-1.6h-1.6c-.3.4-.7.6-1.1.6-.7 0-1.2-.4-1.4-1h4.3c0-.2.1-.5.1-.7 0-2.1-1.3-3.7-3-3.7zm-1.3 1.8c.2-.5.7-.8 1.3-.8.5 0 .9.3 1.1.8h-2.4zM7.5 17H2V5h5.8c2.2 0 3.7 1.2 3.7 3 0 1.2-.6 2.1-1.6 2.6 1.3.4 2.1 1.5 2.1 2.9 0 2-1.7 3.5-4.5 3.5zm-2.8-9.7v2.4h2.7c1 0 1.6-.5 1.6-1.2s-.6-1.2-1.6-1.2H4.7zm0 4.7v2.8h3c1.1 0 1.8-.6 1.8-1.4 0-.8-.7-1.4-1.8-1.4h-3z"/>
-            </svg>
-            Ver en Behance
-          </a>
-        </div>
-        <!-- FRAME CARRUSEL DE IMÁGENES -->
-        <div class="carrusel-frame">
-          <img class="carrusel-slide activa" src="https://i.ibb.co/fzbYMnV8/E-3.png" alt="Entregado - Imagen 1">
-          <img class="carrusel-slide" src="https://i.ibb.co/qLBtQMMq/2.jpg" alt="Entregado - Imagen 2">
-          <div class="carrusel-zona izquierda" onclick="controladorCarrusel(this, -1)"></div>
-          <div class="carrusel-zona derecha" onclick="controladorCarrusel(this, 1)"></div>
-          <div class="carrusel-indicadores"></div>
-        </div>
-      </div>
+      <!-- MINIATURAS PEQUEÑAS ALINEADAS A LA IZQUIERDA -->
+      <div class="carrusel-miniaturas" aria-label="Seleccionar fotografía del carrusel"></div>
     </section>
-
   </main>
+
+  <!-- VISOR AJUSTADO AL TAMAÑO DE LA VENTANA CON LUPA ZOOM + / - -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="cerrarImagenVentana(event)">
+    <div class="lightbox-controles" onclick="event.stopPropagation()">
+      <button class="lightbox-btn" type="button" title="Acercar (Zoom +)" aria-label="Acercar" onclick="ajustarZoom(0.35)">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zm.5-7H9v2H7v1h2v2h1v-2h2V9h-2V7z"/></svg>
+      </button>
+      <button class="lightbox-btn" type="button" title="Alejar (Zoom -)" aria-label="Alejar" onclick="ajustarZoom(-0.35)">
+        <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM7 9v1h5V9H7z"/></svg>
+      </button>
+      <button class="lightbox-btn reset-btn" type="button" id="zoomPorcentaje" title="Restablecer zoom" onclick="resetearZoom()">100%</button>
+      <button class="lightbox-btn" type="button" aria-label="Cerrar" title="Cerrar" onclick="cerrarImagenVentana(event)">&times;</button>
+    </div>
+    <img id="lightboxImg" src="" alt="Vista ampliada" onclick="event.stopPropagation()">
+  </div>
 
   <!-- SECCIÓN CONTÁCTAME FINAL -->
   <section class="seccion-contacto revelar-seccion">
     <div class="contenedor">
       <h2>Contáctame</h2>
       <div class="redes-contacto">
-        <!-- Correo Electronico -->
-        <a href="mailto:tu-email@ejemplo.com" class="boton-red" title="Correo Electrónico">
+        <!-- Correo Electrónico -->
+        <a href="mailto:kiannatapiavilla@gmail.com" class="boton-red" title="Correo Electrónico">
           <svg viewBox="0 0 24 24">
             <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
           </svg>
         </a>
         <!-- LinkedIn -->
-        <a href="https://linkedin.com" target="_blank" class="boton-red" title="LinkedIn">
+        <a href="https://www.linkedin.com/in/kiannatvilla" target="_blank" rel="noopener noreferrer" class="boton-red" title="LinkedIn">
           <svg viewBox="0 0 24 24">
             <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.25V10.9H6.46M7.86 6.7a1.64 1.64 0 1 0 0 3.28 1.64 1.64 0 0 0 0-3.28z"/>
           </svg>
         </a>
         <!-- Upwork -->
-        <a href="https://upwork.com" target="_blank" class="boton-red" title="Upwork">
+        <a href="https://www.upwork.com/freelancers/~01ad400dcef444895c?mp_source=share" target="_blank" rel="noopener noreferrer" class="boton-red" title="Upwork">
           <svg viewBox="0 0 24 24">
             <path d="M18.561 13.158c-1.102 0-2.135-.467-3.074-1.227l.228-1.076.008-.042c.207-1.143.849-3.06 2.839-3.06 1.492 0 2.703 1.212 2.703 2.703-.001 1.489-1.212 2.702-2.704 2.702zm0-8.14c-4.14 0-5.403 3.197-5.897 5.163-1.066-1.637-1.854-3.799-2.316-5.163H7.072v5.776c0 1.583-.872 2.748-2.327 2.748-1.454 0-2.327-1.165-2.327-2.748V5.021H0v5.776c0 3.109 2.115 5.568 5.031 5.568 2.917 0 5.032-2.459 5.032-5.568v-.764c.484 1.233 1.246 2.827 2.227 4.195l-1.39 6.262h3.288l.896-4.041c1.074.685 2.235 1.054 3.477 1.054 3.328 0 6.032-2.705 6.032-6.033 0-3.327-2.704-6.032-6.032-6.032z"/>
           </svg>
         </a>
         <!-- Behance -->
-        <a href="https://behance.net" target="_blank" class="boton-red" title="Behance">
+        <a href="https://www.behance.net/kiannatvilla" target="_blank" rel="noopener noreferrer" class="boton-red" title="Behance">
           <svg viewBox="0 0 24 24">
             <path d="M22 7h-7V5h7v2zm-1.8 4c-1.8 0-3.2 1.4-3.2 3.2s1.4 3.2 3.2 3.2c1.2 0 2.2-.6 2.7-1.6h-1.6c-.3.4-.7.6-1.1.6-.7 0-1.2-.4-1.4-1h4.3c0-.2.1-.5.1-.7 0-2.1-1.3-3.7-3-3.7zm-1.3 1.8c.2-.5.7-.8 1.3-.8.5 0 .9.3 1.1.8h-2.4zM7.5 17H2V5h5.8c2.2 0 3.7 1.2 3.7 3 0 1.2-.6 2.1-1.6 2.6 1.3.4 2.1 1.5 2.1 2.9 0 2-1.7 3.5-4.5 3.5zm-2.8-9.7v2.4h2.7c1 0 1.6-.5 1.6-1.2s-.6-1.2-1.6-1.2H4.7zm0 4.7v2.8h3c1.1 0 1.8-.6 1.8-1.4 0-.8-.7-1.4-1.8-1.4h-3z"/>
           </svg>
@@ -527,18 +664,17 @@
     KIANNA T. VILLA • ARQUITECTA SOSTENIBLE
   </footer>
 
-  <!-- SCRIPTS: CARRUSELES Y ANIMACIONES DE TRANSICIÓN TIPO CANVA -->
+  <!-- SCRIPTS: CARRUSEL, MINIATURAS, VISOR CON LUPA Y ANIMACIONES DE TRANSICIÓN TIPO CANVA -->
   <script>
-    // 1. INTERSECTION OBSERVER PARA REVELAR SECCIONES AL HACER SCROLL (ESTILO CANVA)
     document.addEventListener('DOMContentLoaded', () => {
       const secciones = document.querySelectorAll('.revelar-seccion');
 
       const observerOptions = {
         root: null,
-        threshold: 0.15 // Se activa cuando el 15% de la sección entra en pantalla
+        threshold: 0.15
       };
 
-      const observer = new IntersectionObserver((entries, observer) => {
+      const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
             entry.target.classList.add('visible');
@@ -549,23 +685,50 @@
       secciones.forEach(seccion => observer.observe(seccion));
     });
 
-    // 2. LÓGICA DE CARRUSELES DE IMÁGENES
     const instanciasCarruseles = [];
 
     document.querySelectorAll('.carrusel-frame').forEach((frame, index) => {
-      const slides = frame.querySelectorAll('.carrusel-slide');
+      const slides = frame.querySelectorAll('.carrusel-slide-item');
       const contenedorIndicadores = frame.querySelector('.carrusel-indicadores');
-      
+      const contenedorMiniaturas = frame.parentElement.querySelector('.carrusel-miniaturas');
+
       if (slides.length <= 1) return;
 
       let indiceActual = 0;
       let timer = null;
 
-      slides.forEach((_, i) => {
+      slides[0].classList.add('activa');
+
+      const miniaturas = [];
+
+      slides.forEach((slide, i) => {
         const punto = document.createElement('div');
         punto.classList.add('carrusel-punto');
         if (i === 0) punto.classList.add('activo');
         contenedorIndicadores.appendChild(punto);
+
+        if (contenedorMiniaturas) {
+          const imgSlide = slide.querySelector('img');
+          const btnMini = document.createElement('button');
+          btnMini.type = 'button';
+          btnMini.classList.add('miniatura-item');
+          if (i === 0) btnMini.classList.add('activa');
+          btnMini.setAttribute('aria-label', `Ver foto ${i + 1}`);
+
+          const imgMini = document.createElement('img');
+          imgMini.src = imgSlide ? imgSlide.src : '';
+          imgMini.alt = `Miniatura ${i + 1}`;
+          btnMini.appendChild(imgMini);
+
+          btnMini.addEventListener('click', () => {
+            pararTimer();
+            actualizarSlide(i);
+            iniciarTimer();
+          });
+
+          contenedorMiniaturas.appendChild(btnMini);
+          miniaturas.push(btnMini);
+        }
       });
 
       const puntos = contenedorIndicadores.querySelectorAll('.carrusel-punto');
@@ -573,11 +736,13 @@
       function actualizarSlide(nuevoIndice) {
         slides[indiceActual].classList.remove('activa');
         puntos[indiceActual].classList.remove('activo');
+        if (miniaturas[indiceActual]) miniaturas[indiceActual].classList.remove('activa');
 
         indiceActual = (nuevoIndice + slides.length) % slides.length;
 
         slides[indiceActual].classList.add('activa');
         puntos[indiceActual].classList.add('activo');
+        if (miniaturas[indiceActual]) miniaturas[indiceActual].classList.add('activa');
       }
 
       function iniciarTimer() {
@@ -596,6 +761,15 @@
           pararTimer();
           actualizarSlide(indiceActual + direccion);
           iniciarTimer();
+        },
+        irA: (nuevoIndice) => {
+          pararTimer();
+          actualizarSlide(nuevoIndice);
+          iniciarTimer();
+        },
+        obtenerImagenActiva: () => {
+          const imgActiva = slides[indiceActual].querySelector('img');
+          return imgActiva ? { src: imgActiva.src, alt: imgActiva.alt } : null;
         }
       };
 
@@ -610,6 +784,114 @@
         instanciasCarruseles[index].mover(direccion);
       }
     }
+
+    let escalaZoom = 1;
+    let posX = 0;
+    let posY = 0;
+    let arrastrando = false;
+    let inicioX = 0;
+    let inicioY = 0;
+
+    function aplicarTransformacionZoom() {
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      const etiquetaZoom = document.getElementById('zoomPorcentaje');
+
+      if (escalaZoom <= 1) {
+        escalaZoom = 1;
+        posX = 0;
+        posY = 0;
+        modal.classList.remove('con-zoom');
+        modalImg.style.cursor = 'default';
+      } else {
+        modal.classList.add('con-zoom');
+        modalImg.style.cursor = 'grab';
+      }
+
+      modalImg.style.transform = `translate(${posX}px, ${posY}px) scale(${escalaZoom})`;
+      etiquetaZoom.textContent = `${Math.round(escalaZoom * 100)}%`;
+    }
+
+    function ajustarZoom(delta) {
+      escalaZoom = Math.min(4, Math.max(1, Number((escalaZoom + delta).toFixed(2))));
+      if (escalaZoom === 1) {
+        posX = 0;
+        posY = 0;
+      }
+      aplicarTransformacionZoom();
+    }
+
+    function resetearZoom() {
+      escalaZoom = 1;
+      posX = 0;
+      posY = 0;
+      aplicarTransformacionZoom();
+    }
+
+    function abrirImagenVentana(elementoZona) {
+      const frame = elementoZona.closest('.carrusel-frame');
+      const index = frame.dataset.carruselIndex;
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+
+      if (instanciasCarruseles[index]) {
+        const datosImg = instanciasCarruseles[index].obtenerImagenActiva();
+        if (datosImg) {
+          resetearZoom();
+          modalImg.src = datosImg.src;
+          modalImg.alt = datosImg.alt;
+          modal.classList.add('abierto');
+        }
+      }
+    }
+
+    function cerrarImagenVentana(event) {
+      const modal = document.getElementById('lightboxModal');
+      const modalImg = document.getElementById('lightboxImg');
+      if (event.target === modal || event.target.closest('.lightbox-btn[aria-label="Cerrar"]')) {
+        modal.classList.remove('abierto');
+        modalImg.src = '';
+        resetearZoom();
+      }
+    }
+
+    const modalLightbox = document.getElementById('lightboxModal');
+    const imgLightbox = document.getElementById('lightboxImg');
+
+    imgLightbox.addEventListener('mousedown', (e) => {
+      if (escalaZoom <= 1) return;
+      arrastrando = true;
+      modalLightbox.classList.add('arrastrando');
+      imgLightbox.style.cursor = 'grabbing';
+      inicioX = e.clientX - posX;
+      inicioY = e.clientY - posY;
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!arrastrando) return;
+      posX = e.clientX - inicioX;
+      posY = e.clientY - inicioY;
+      aplicarTransformacionZoom();
+    });
+
+    document.addEventListener('mouseup', () => {
+      if (!arrastrando) return;
+      arrastrando = false;
+      modalLightbox.classList.remove('arrastrando');
+      if (escalaZoom > 1) {
+        imgLightbox.style.cursor = 'grab';
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        const modal = document.getElementById('lightboxModal');
+        const modalImg = document.getElementById('lightboxImg');
+        modal.classList.remove('abierto');
+        modalImg.src = '';
+        resetearZoom();
+      }
+    });
   </script>
 
 </body>
